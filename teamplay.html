@@ -1,0 +1,400 @@
+<!-- Chosen Palette: Warm Neutrals with Soft Accents (Cream, Beige, Soft Charcoal, Muted Blue, Terracotta) -->
+<!-- Application Structure Plan: 
+    1. Video Pilot (Top Priority): <시트콤 : 부캠24시 마지막 밤> 전용 시네마틱 섹션 배치.
+    2. Hero (The Setup): 영상 내용을 복기하며 "발표 12시간 전" 상황극으로 공감 유도.
+    3. The Reversal: 빌런이 된 근본 원인이 '안티패턴'임을 밝히는 전환점.
+    4. Cast (Character Encyclopedia): 개인적 안티패턴 4종 분석 (전문가, 수집가, 가이드, 개선자).
+    5. Lab (Data Science): 관행 및 구조적 안티패턴(부실 리뷰, 영웅주의, 지식 병목) 데이터 시각화.
+    6. Director's Cut (Leadership): 리더십 안티패턴 Bad vs Good 비교.
+    7. Finale (Action Plan): 해피엔딩을 위한 3대 핵심 실천 전략. -->
+<!-- Visualization & Content Choices:
+    1. Cinema Player: HTML5 Video tag tailored for 'teamplay.mp4' with cinematic styling.
+    2. 'PR Disaster' Chart: Inverse correlation between PR lines and review quality.
+    3. 'Heroic Stress' Chart: Technical debt and stress spikes in 'Heroic' teams.
+    4. 'Bus Factor' Gauge: Survival rate simulator based on knowledge distribution.
+    * Library: Chart.js (Canvas). No SVG/Mermaid. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>팀플의 정석: 부스트캠프 에디션</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+        body { font-family: 'Noto Sans KR', sans-serif; background-color: #FDFBF7; color: #2D3748; scroll-behavior: smooth; }
+        .chart-container { 
+            position: relative; 
+            width: 100%; 
+            max-width: 600px; 
+            margin-left: auto; 
+            margin-right: auto; 
+            height: 320px; 
+            max-height: 400px; 
+        }
+        @media (min-width: 768px) { .chart-container { height: 380px; } }
+        .card-hover:hover { transform: translateY(-8px); transition: all 0.3s ease; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
+        .tab-active { border-bottom: 3px solid #E53E3E; color: #E53E3E; font-weight: 800; }
+        .tab-inactive { color: #A0AEC0; font-weight: 400; }
+        .gradient-text { background: linear-gradient(135deg, #2D3748 0%, #E53E3E 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        .reversal-banner {
+            background-color: #2D3748;
+            color: #FDFBF7;
+            position: relative;
+            overflow: hidden;
+        }
+        .reversal-banner::after {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            right: 40px;
+            font-size: 200px;
+            color: rgba(255, 255, 255, 0.05);
+            font-family: serif;
+        }
+
+        /* 시네마틱 비디오 플레이어 스타일 */
+        .cinema-container {
+            background: #000;
+            border-radius: 2rem;
+            overflow: hidden;
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.4);
+            border: 4px solid #fff;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-2xl font-black gradient-text">📺 부캠 24시</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#video-pilot" class="text-gray-500 hover:text-red-500 font-medium transition">시트콤 시청</a>
+                    <a href="#characters" class="text-gray-500 hover:text-red-500 font-medium transition">빌런 도감</a>
+                    <a href="#process" class="text-gray-500 hover:text-red-500 font-medium transition">데이터 연구소</a>
+                    <a href="#leadership" class="text-gray-500 hover:text-red-500 font-medium transition">리더십</a>
+                    <a href="#action" class="bg-red-500 text-white px-4 py-2 rounded-full text-sm font-bold hover:bg-red-600 transition">해피엔딩 전략</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. Video Pilot Section -->
+    <section id="video-pilot" class="py-24 bg-[#111827]">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+            <div class="mb-12">
+                <span class="bg-red-600 text-white px-4 py-1 rounded-full text-sm font-black tracking-widest mb-4 inline-block animate-pulse">PREMIERE</span>
+                <h2 class="text-4xl md:text-6xl font-black mb-4">🎬 <span class="text-red-500">시트콤 :</span> 부캠24시 마지막 밤</h2>
+                <p class="text-gray-400 text-lg">우리가 '열심히' 했던 6주간의 기록, 무엇이 잘못된 걸까요?</p>
+            </div>
+            
+            <div class="cinema-container relative group">
+                <video id="main-video" class="w-full aspect-video cursor-pointer" controls poster="https://via.placeholder.com/1280x720/111827/ffffff?text=BooCam+24:+Last+Night">
+                    <!-- 영상 파일이 HTML과 같은 폴더에 있어야 합니다 -->
+                    <source src="teamplay.mp4" type="video/mp4">
+                    브라우저가 비디오 재생을 지원하지 않습니다.
+                </video>
+            </div>
+            
+            <div class="mt-10 p-6 bg-white/5 rounded-2xl border border-white/10 max-w-2xl mx-auto">
+                <p class="text-sm text-gray-300 italic">
+                    💡 **Tip:** 만약 영상이 나오지 않는다면, **HTML 파일과 같은 폴더에 teamplay.mp4 파일이 있는지** 다시 한번 확인해 주세요!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Intro Section: The Hook -->
+    <section id="intro" class="pt-20 pb-10 bg-gradient-to-b from-red-50 to-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-5xl md:text-7xl font-black text-gray-900 mb-8 leading-tight">
+                우리는 왜 열심히 하는데<br><span class="text-red-600 italic">망할까?</span>
+            </h1>
+            <p class="max-w-3xl mx-auto text-xl text-gray-500 leading-relaxed mb-12">
+                방금 영상에서 본 상황들은 단순한 우연이 아닙니다. <br>
+                누구보다 열심히 했던 우리 팀원들이 어떻게 '빌런'으로 변해갔는지,<br> 
+                그 이면의 시스템적 결함들을 살펴봅니다.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-16 text-left">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 card-hover">
+                    <div class="text-4xl mb-4">📦</div>
+                    <h3 class="text-lg font-bold mb-2">Scene #1. PR 폭탄</h3>
+                    <p class="text-sm text-gray-500 mb-4 leading-relaxed">"OO님이 <strong>5,214줄</strong>의 코드를 푸시했습니다."</p>
+                    <span class="text-xs font-bold text-red-500 bg-red-50 px-2 py-1 rounded">결과: 리뷰 불능 & 통합 지옥</span>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 card-hover">
+                    <div class="text-4xl mb-4">🚑</div>
+                    <h3 class="text-lg font-bold mb-2">Scene #2. 철수 실종</h3>
+                    <p class="text-sm text-gray-500 mb-4 leading-relaxed">서버가 터졌는데 담당자 철수님은 <strong>연락 두절</strong>.</p>
+                    <span class="text-xs font-bold text-yellow-600 bg-yellow-50 px-2 py-1 rounded">결과: 지식 병목 & 프로젝트 마비</span>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 card-hover">
+                    <div class="text-4xl mb-4">🎨</div>
+                    <h3 class="text-lg font-bold mb-2">Scene #3. 1px의 미학</h3>
+                    <p class="text-sm text-gray-500 mb-4 leading-relaxed">"여러분! 앱 폰트 1px 키웠는데 어때요? ㅎㅎ"</p>
+                    <span class="text-xs font-bold text-blue-500 bg-blue-50 px-2 py-1 rounded">결과: 우선순위 상실 & 마감 임박</span>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 card-hover">
+                    <div class="text-4xl mb-4">🦸‍♂️</div>
+                    <h3 class="text-lg font-bold mb-2">Scene #4. 고독한 영웅</h3>
+                    <p class="text-sm text-gray-500 mb-4 leading-relaxed">"비켜봐요, 제가 다 고칠게요."</p>
+                    <span class="text-xs font-bold text-green-600 bg-green-50 px-2 py-1 rounded">결과: 팀원 소외 & 성장 저해</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. The Reversal Section -->
+    <section class="reversal-banner py-20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-5xl font-black mb-8 leading-tight animate-pulse">
+                이들은 처음부터 빌런이었을까요?
+            </h2>
+            <div class="w-24 h-1 bg-red-500 mx-auto mb-10 rounded-full"></div>
+            <p class="text-2xl md:text-4xl font-light mb-12">
+                아니요. <span class="font-black text-red-400">누구보다 열심히 하려던 캠퍼</span>였습니다.
+            </p>
+            <div class="bg-white/5 backdrop-blur-sm p-10 rounded-3xl border border-white/10 max-w-3xl mx-auto">
+                <h3 class="text-red-400 text-xl font-black mb-4 uppercase tracking-widest italic">핵심 원인: 안티패턴(Anti-pattern)</h3>
+                <p class="text-gray-300 text-lg leading-relaxed">
+                    안티패턴은 언뜻 <span class="text-white font-bold">효율적인 해결책</span>처럼 보이지만, <br>
+                    실제로는 팀의 목표를 방해하고 기술 부채를 쌓는 <span class="text-red-300 font-bold">비생산적인 굴레</span>입니다.
+                </p>
+            </div>
+            <p class="mt-12 text-gray-400 font-medium">👇 이제 우리가 마주했던 빌런들의 진짜 정체를 분석해봅시다.</p>
+        </div>
+    </section>
+
+    <!-- 4. Individual Anti-patterns (Character Encyclopedia) -->
+    <section id="characters" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-black text-gray-900 mb-4">우리 팀 '억까' 캐릭터 도감</h2>
+                <p class="text-lg text-gray-500">각 캐릭터를 클릭해 <strong>현상</strong>과 <strong>처방전</strong>을 확인하세요.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8" id="character-grid"></div>
+            
+            <div id="character-detail" class="mt-12 bg-gray-50 rounded-3xl p-10 hidden border border-gray-200 shadow-inner animate-fade-in">
+                <div class="flex flex-col md:flex-row items-center md:items-start gap-10">
+                    <div class="text-8xl p-6 bg-white rounded-2xl shadow-sm" id="detail-icon"></div>
+                    <div class="flex-1">
+                        <div class="mb-6">
+                            <h3 class="text-3xl font-black text-gray-900 mb-2" id="detail-title"></h3>
+                            <p class="text-red-500 font-bold mb-2" id="detail-subtitle"></p>
+                            <p class="text-gray-600 text-lg leading-relaxed" id="detail-desc"></p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-white p-6 rounded-2xl shadow-sm border-l-4 border-red-500">
+                                <h4 class="font-black text-red-600 mb-3 flex items-center"><span class="mr-2">⚠️</span> 위험 증상</h4>
+                                <ul class="space-y-2 text-sm text-gray-600 list-disc list-inside" id="detail-symptoms"></ul>
+                            </div>
+                            <div class="bg-white p-6 rounded-2xl shadow-sm border-l-4 border-green-500">
+                                <h4 class="font-black text-green-600 mb-3 flex items-center"><span class="mr-2">💊</span> 처방전</h4>
+                                <ul class="space-y-2 text-sm text-gray-600 list-disc list-inside" id="detail-solutions"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Process & Structure (Data) -->
+    <section id="process" class="py-24 bg-[#F7F9FC]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-20 text-center">
+                <h2 class="text-4xl font-black text-gray-900 mb-4">데이터 연구소: 관행과 구조의 덫</h2>
+                <p class="text-lg text-gray-500">데이터를 통해 '열심히'가 '비효율'로 변하는 지점을 확인합니다.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
+                    <h3 class="text-2xl font-black text-gray-800 mb-2 text-center">PR 규모와 리뷰 품질</h3>
+                    <div class="chart-container"><canvas id="prChart"></canvas></div>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
+                    <h3 class="text-2xl font-black text-gray-800 mb-2 text-center">스트레스와 기술 부채</h3>
+                    <div class="chart-container"><canvas id="heroChart"></canvas></div>
+                </div>
+            </div>
+
+            <div class="bg-white p-10 rounded-3xl shadow-sm border border-gray-100">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-center text-center lg:text-left">
+                    <div class="col-span-1">
+                        <h3 class="text-2xl font-black text-gray-800 mb-4 text-center">버스 지수 시뮬레이터</h3>
+                        <input type="range" min="1" max="5" value="1" id="specialistSlider" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-red-500">
+                        <p class="mt-4 text-3xl font-black text-red-600 text-center"><span id="specialistCount">1</span>명 지식 독점</p>
+                        <div class="p-6 mt-6 rounded-2xl text-center" id="busFactorBox" style="background-color: #FFF5F5;">
+                            <h4 class="font-black text-red-700 mb-2" id="busFactorStatus text-center">위험 단계</h4>
+                            <p id="busFactorText" class="text-sm text-red-600 leading-relaxed"></p>
+                        </div>
+                    </div>
+                    <div class="col-span-2">
+                        <div class="chart-container"><canvas id="busFactorChart"></canvas></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Leadership -->
+    <section id="leadership" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl font-black text-gray-900 mb-4">리더십의 두 얼굴</h2>
+            <div class="flex flex-wrap justify-center gap-2 my-10">
+                <button onclick="toggleLeadership('micromanage')" id="btn-micromanage" class="tab-active px-6 py-2 rounded-full text-sm border border-gray-200">마이크로 매니징</button>
+                <button onclick="toggleLeadership('planning')" id="btn-planning" class="tab-inactive px-6 py-2 rounded-full text-sm border border-gray-200">계획 마비</button>
+                <button onclick="toggleLeadership('scope')" id="btn-scope" class="tab-inactive px-6 py-2 rounded-full text-sm border border-gray-200">범위 조절</button>
+                <button onclick="toggleLeadership('skeptical')" id="btn-skeptical" class="tab-inactive px-6 py-2 rounded-full text-sm border border-gray-200">회의적 태도</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-left" id="leadership-content"></div>
+        </div>
+    </section>
+
+    <!-- 7. Action Plan -->
+    <section id="action" class="py-24 bg-gray-900 text-white text-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl md:text-5xl font-black mb-16 italic text-red-500">해피엔딩을 위한 3대 전략</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
+                <div class="bg-white/5 p-8 rounded-3xl border border-white/10 transition hover:bg-white/10">
+                    <div class="text-3xl mb-4">📢</div>
+                    <h3 class="text-2xl font-black mb-4 text-red-400">1. 잦은 소통</h3>
+                    <p class="text-gray-400 text-sm">"일단 올리고 보자!" 완벽한 PR보다 이른 공유가 백배 낫습니다.</p>
+                </div>
+                <div class="bg-white/5 p-8 rounded-3xl border border-white/10 transition hover:bg-white/10">
+                    <div class="text-3xl mb-4">🧠</div>
+                    <h3 class="text-2xl font-black mb-4 text-red-400">2. 지식 공유</h3>
+                    <p class="text-gray-400 text-sm">나만 아는 코드를 없애세요. 동료가 나의 '버스 지수'를 높여줍니다.</p>
+                </div>
+                <div class="bg-white/5 p-8 rounded-3xl border border-white/10 transition hover:bg-white/10">
+                    <div class="text-3xl mb-4">🔄</div>
+                    <h3 class="text-2xl font-black mb-4 text-red-400">3. 진짜 회고</h3>
+                    <p class="text-gray-400 text-sm">기분이 아니라 방식을 패세요. 우리는 빌런이 아니라 팀원입니다.</p>
+                </div>
+            </div>
+            <div class="mt-20 p-10 bg-red-600/10 rounded-3xl border border-red-500/30 inline-block">
+                <p class="text-2xl md:text-3xl font-black">여러분의 6주 드라마가 '명작'으로 남길 바랍니다!</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-white border-t border-gray-100 py-12 text-center text-gray-400 text-sm">
+        <p>&copy; 2024 부스트캠프 팀 프로젝트 가이드</p>
+    </footer>
+
+    <script>
+        const characters = [
+            { id: 'hoarder', icon: '🐿️', title: '비밀 수집가', subtitle: 'The Hoarder', desc: '코드가 완벽해질 때까지 숨겨둡니다.', symptoms: ['마감 직전 수천 줄 PR', '리뷰 불능'], solutions: ['작은 단위 커밋', 'WIP 공유'] },
+            { id: 'specialist', icon: '🧙‍♂️', title: 'LV.99 전문가', subtitle: 'The Specialist', desc: '특정 지식을 독점하여 병목이 됩니다.', symptoms: ['한 명에게 질문 쏠림', '담당자 부재 시 마비'], solutions: ['지식 공유 세션', '짝 프로그래밍'] },
+            { id: 'tweaker', icon: '🔎', title: '폰트 장인', subtitle: 'Trivial Tweaker', desc: '로직보다 픽셀 1mm에 집착합니다.', symptoms: ['PR 대부분이 스타일 수정', '핵심 기능 미완성'], solutions: ['MVP 우선순위', 'Time-boxing'] },
+            { id: 'guide', icon: '👼', title: '친절한 과외 샘', subtitle: 'Relentless Guide', desc: '정답만 알려주어 성장을 막습니다.', symptoms: ['팀원이 해결 시도 안 함', '한 명만 코딩함'], solutions: ['힌트만 제공', '삽질 시간 존중'] }
+        ];
+
+        const leadershipScenarios = {
+            micromanage: { bad: { title: '마이크로 매니징', desc: '"코드 한 줄 한 줄 제가 다 봐야 해요."' }, good: { title: '신뢰 기반 위임', desc: '"상세 구현은 여러분을 믿습니다."' } },
+            planning: { bad: { title: '계획 마비', desc: '"완벽한 설계 없인 코딩 금지!"' }, good: { title: '점진적 실행', desc: '"일단 짜보고 고쳐 나갑시다."' } },
+            scope: { bad: { title: '범위 조절 실패', desc: '"유저 피드백 다 넣죠?"' }, good: { title: '냉정한 우선순위', desc: '"지금은 핵심 기능에 집중합시다."' } },
+            skeptical: { bad: { title: '회의적 태도', desc: '"이게 정말 돌아가요?"' }, good: { title: '조력자 리더', desc: '"실패 리스크는 함께 관리해요."' } }
+        };
+
+        function renderCharacters() {
+            const grid = document.getElementById('character-grid');
+            grid.innerHTML = characters.map(char => `
+                <div class="bg-white border border-gray-100 rounded-3xl p-8 text-center card-hover cursor-pointer" onclick="showCharacterDetail('${char.id}')">
+                    <div class="text-6xl mb-6">${char.icon}</div>
+                    <h3 class="text-xl font-bold text-gray-800">${char.title}</h3>
+                </div>
+            `).join('');
+        }
+
+        function showCharacterDetail(id) {
+            const char = characters.find(c => c.id === id);
+            const detail = document.getElementById('character-detail');
+            document.getElementById('detail-icon').textContent = char.icon;
+            document.getElementById('detail-title').textContent = char.title;
+            document.getElementById('detail-subtitle').textContent = char.subtitle;
+            document.getElementById('detail-desc').textContent = char.desc;
+            document.getElementById('detail-symptoms').innerHTML = char.symptoms.map(s => `<li>${s}</li>`).join('');
+            document.getElementById('detail-solutions').innerHTML = char.solutions.map(s => `<li>${s}</li>`).join('');
+            detail.classList.remove('hidden');
+        }
+
+        function toggleLeadership(key) {
+            const scenario = leadershipScenarios[key];
+            document.getElementById('leadership-content').innerHTML = `
+                <div class="bg-red-50 p-8 rounded-3xl border border-red-100">
+                    <h4 class="text-red-700 font-black text-xl mb-4">🚫 ${scenario.bad.title}</h4>
+                    <p class="italic text-gray-700 bg-white p-4 rounded-xl shadow-sm">"${scenario.bad.desc}"</p>
+                </div>
+                <div class="bg-green-50 p-8 rounded-3xl border border-green-100">
+                    <h4 class="text-green-700 font-black text-xl mb-4">✅ ${scenario.good.title}</h4>
+                    <p class="italic text-gray-700 bg-white p-4 rounded-xl shadow-sm">"${scenario.good.desc}"</p>
+                </div>
+            `;
+            ['micromanage', 'planning', 'scope', 'skeptical'].forEach(k => {
+                const btn = document.getElementById(`btn-${k}`);
+                btn.className = (k === key) ? 'tab-active px-6 py-2 rounded-full text-sm' : 'tab-inactive px-6 py-2 rounded-full text-sm';
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCharacters();
+            toggleLeadership('micromanage');
+
+            new Chart(document.getElementById('prChart').getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: ['100줄', '500줄', '1000줄', '5000줄'],
+                    datasets: [{ label: '리뷰 정밀도 (%)', data: [95, 70, 30, 5], backgroundColor: '#48BB78', borderRadius: 8 }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 100 } } }
+            });
+
+            new Chart(document.getElementById('heroChart').getContext('2d'), {
+                type: 'line',
+                data: {
+                    labels: ['1주', '2주', '3주', '4주', '마감', '출시'],
+                    datasets: [{ label: '스트레스 지수', data: [10, 15, 25, 40, 95, 80], borderColor: '#E53E3E', tension: 0.4 }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 100 } } }
+            });
+
+            const busChart = new Chart(document.getElementById('busFactorChart').getContext('2d'), {
+                type: 'doughnut',
+                data: { labels: ['공유', '독점'], datasets: [{ data: [20, 80], backgroundColor: ['#48BB78', '#FDE8E8'], borderWidth: 0 }] },
+                options: { responsive: true, maintainAspectRatio: false, cutout: '75%' }
+            });
+
+            const slider = document.getElementById('specialistSlider');
+            slider.addEventListener('input', (e) => {
+                const val = parseInt(e.target.value);
+                document.getElementById('specialistCount').textContent = val;
+                const survival = 20 + (val - 1) * 18;
+                busChart.data.datasets[0].data = [survival, 100 - survival];
+                busChart.update();
+                const box = document.getElementById('busFactorBox');
+                const status = document.getElementById('busFactorStatus');
+                const text = document.getElementById('busFactorText');
+                if (val === 1) {
+                    box.style.backgroundColor = '#FFF5F5'; status.textContent = '매우 위험 🚨'; text.textContent = '지식이 단 한 명에게 쏠려 있습니다. 부재 시 프로젝트가 중단됩니다.';
+                } else if (val < 4) {
+                    box.style.backgroundColor = '#FFFBEB'; status.textContent = '경고 단계 ⚠️'; text.textContent = '특정 모듈에 대한 지식이 여전히 편중되어 있습니다.';
+                } else {
+                    box.style.backgroundColor = '#F0FFF4'; status.textContent = '안전 수준 ✅'; text.textContent = '지식이 고르게 분포되어 지속 가능성이 보장됩니다.';
+                }
+            });
+            slider.dispatchEvent(new Event('input'));
+        });
+    </script>
+</body>
+</html>
